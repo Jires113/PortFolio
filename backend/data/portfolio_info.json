@@ -1,0 +1,43 @@
+{
+  "profile": {
+    "name": "Votre Nom",
+    "title": "Développeur Full Stack",
+    "bio": "Passionné par le développement web et l'IA. Je crée des applications modernes avec React et Python.",
+    "email": "contact@example.com",
+    "linkedin": "https://linkedin.com/in/votre-profil",
+    "github": "https://github.com/votre-username",
+    "avatar": null
+  },
+  "skills": [
+    {"name": "React", "category": "Frontend", "level": "Avancé"},
+    {"name": "JavaScript", "category": "Frontend", "level": "Avancé"},
+    {"name": "Python", "category": "Backend", "level": "Avancé"},
+    {"name": "FastAPI", "category": "Backend", "level": "Intermédiaire"},
+    {"name": "Node.js", "category": "Backend", "level": "Intermédiaire"}
+  ],
+  "projects": [
+    {
+      "id": "1",
+      "title": "Mon Portfolio IA",
+      "description": "Portfolio avec chatbot pour guider les visiteurs. Stack: React, FastAPI.",
+      "technologies": ["React", "FastAPI", "JavaScript"],
+      "link": "#",
+      "image": null
+    }
+  ],
+  "experience": [
+    {
+      "title": "Développeur",
+      "company": "Entreprise",
+      "period": "2022 - Présent",
+      "description": "Développement d'applications web."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Formation / Diplôme",
+      "school": "École",
+      "year": "2020"
+    }
+  ]
+}

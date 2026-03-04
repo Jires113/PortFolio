@@ -1,0 +1,133 @@
+@startuml
+' Style et configuration
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+skinparam classFontName Arial
+skinparam classBorderColor #Black
+skinparam classBackgroundColor #LightGray
+skinparam classArrowColor #Black
+skinparam classStereotypeFontSize 10
+
+' Définition des classes avec leurs attributs
+class Profile {
+    - id : Identifiant
+    - name : Texte
+    - title : Texte
+    - bio : Texte long
+    - email : Texte
+    - linkedin_url : Texte
+    - github_url : Texte
+    - avatar_url : Texte
+    - created_at : Date/heure
+    - updated_at : Date/heure
+    + afficherProfil()
+    + mettreAJour()
+}
+
+class Skill {
+    - id : Identifiant
+    - name : Texte
+    - category : Texte
+    - level : Texte
+    - order : Entier
+    + afficherCompetence()
+}
+
+class Project {
+    - id : Identifiant
+    - title : Texte
+    - description : Texte long
+    - link : Texte
+    - image_url : Texte
+    - display_order : Entier
+    - created_at : Date/heure
+    - updated_at : Date/heure
+    + afficherProjet()
+}
+
+class Technology {
+    - id : Identifiant
+    - name : Texte
+    + afficherTechnologie()
+}
+
+class ProjectTechnology {
+    - project_id : Identifiant
+    - technology_id : Identifiant
+}
+
+class Experience {
+    - id : Identifiant
+    - title : Texte
+    - company : Texte
+    - period_start : Texte
+    - period_end : Texte
+    - description : Texte long
+    - display_order : Entier
+    + afficherExperience()
+}
+
+class Education {
+    - id : Identifiant
+    - degree : Texte
+    - school : Texte
+    - year : Texte
+    - display_order : Entier
+    + afficherFormation()
+}
+
+class ChatSession {
+    - id : Identifiant
+    - created_at : Date/heure
+    - visitor_id : Texte
+    + demarrerSession()
+    + terminerSession()
+}
+
+class Message {
+    - id : Identifiant
+    - role : Texte
+    - content : Texte long
+    - created_at : Date/heure
+    + envoyerMessage()
+    + afficherMessage()
+}
+
+' Définition des relations avec cardinalités
+
+' Relations Profile vers les autres entités (1 vers plusieurs)
+Profile "1" -- "0..*" Skill : possède >
+Profile "1" -- "0..*" Project : réalise >
+Profile "1" -- "0..*" Experience : a vécu >
+Profile "1" -- "0..*" Education : a suivi >
+
+' Relation many-to-many entre Project et Technology via ProjectTechnology
+Project "1" -- "0..*" ProjectTechnology : utilise >
+ProjectTechnology "0..*" -- "1" Technology : référencée par >
+
+' Relation ChatSession vers Message (1 vers plusieurs)
+ChatSession "1" -- "0..*" Message : contient >
+
+' Notes explicatives
+note top of Profile
+  Une seule instance en général
+  (portfolio = profil unique)
+end note
+
+note top of Technology
+  Table de référence indépendante
+  pour les technologies
+end note
+
+note top of ProjectTechnology
+  Table d'association
+  Clé primaire composite :
+  (project_id, technology_id)
+end note
+
+note top of ChatSession
+  Session de chat côté visiteur
+  Identification optionnelle
+end note
+
+@enduml
